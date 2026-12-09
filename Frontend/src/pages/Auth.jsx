@@ -1,5 +1,3 @@
-import { signInWithPopup } from "firebase/auth";
-import { auth, provider } from "../utils/firebase.js";
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { setUserData } from "../redux/userSlice.js";
@@ -76,27 +74,6 @@ const Auth = ({ isOpen, onClose }) => {
       setError(
         err.response?.data?.message || "Something went wrong. Please try again."
       );
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleGoogleLogin = async () => {
-    setError("");
-    setLoading(true);
-    try {
-      const res = await signInWithPopup(auth, provider);
-      const { displayName: name, email } = res.user;
-
-      const result = await api.post("/api/auth/google", { email, name });
-      const loggedInUser = result.data?.user || result.data;
-
-      dispatch(setUserData(loggedInUser));
-      onClose();
-    } catch (err) {
-      console.log(err);
-      setError("Google login failed. Please try again.");
-      dispatch(setUserData(null));
     } finally {
       setLoading(false);
     }
@@ -209,19 +186,6 @@ const Auth = ({ isOpen, onClose }) => {
           </p>
         )}
 
-        <div className="flex items-center gap-3 my-4">
-          <span className="flex-1 h-px bg-gray-200" />
-          <span className="text-[10px] text-gray-400 font-medium">OR</span>
-          <span className="flex-1 h-px bg-gray-200" />
-        </div>
-
-        <button
-          onClick={handleGoogleLogin}
-          disabled={loading}
-          className="w-full flex items-center justify-center font-semibold text-sm bg-amber-500 hover:bg-amber-600 disabled:opacity-60 text-white py-2.5 px-4 rounded-lg shadow transition cursor-pointer"
-        >
-          Continue with Google
-        </button>
       </div>
     </div>
   );

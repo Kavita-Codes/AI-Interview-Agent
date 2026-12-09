@@ -24,35 +24,6 @@ const establishSession = async (res, user) => {
 
 const normalizeEmail = (email) => String(email).trim().toLowerCase();
 
-export const googleAuth = async (req, res) => {
-  try {
-    const { name, email } = req.body;
-
-    if (!name || !email) {
-      return res.status(400).json({
-        message: "Name and email are required",
-      });
-    }
-
-    const normalizedEmail = normalizeEmail(email);
-    let user = await User.findOne({ email: normalizedEmail });
-
-    if (!user) {
-      user = await User.create({ name: String(name).trim(), email: normalizedEmail });
-    }
-
-    const userPayload = await establishSession(res, user);
-
-    return res.status(200).json({
-      message: "Google login successful",
-      user: userPayload,
-    });
-  } catch (error) {
-    console.log("Google authentication error:", error.message);
-    return res.status(500).json({ message: "Authentication failed" });
-  }
-};
-
 export const register = async (req, res) => {
   try {
     const { name, email, password } = req.body;
