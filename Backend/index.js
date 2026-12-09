@@ -16,6 +16,7 @@ app.use(cookieParser());
 const allowedOrigins = [
   "http://localhost:5173",
   "http://localhost:5174",
+  "https://interview-aceround.vercel.app",
   process.env.CLIENT_URL,
 ].filter(Boolean);
 
