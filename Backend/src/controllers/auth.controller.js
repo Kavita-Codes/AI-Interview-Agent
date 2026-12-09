@@ -2,10 +2,15 @@ import bcrypt from "bcryptjs";
 import generateToken from "../config/token.js";
 import User from "../models/user.model.js";
 
-const COOKIE_OPTIONS = {
+const isProduction = process.env.NODE_ENV === "production";
+const COOKIE_ATTRIBUTES = {
   httpOnly: true,
-  secure: false,
-  sameSite: "strict",
+  secure: isProduction,
+  sameSite: isProduction ? "none" : "strict",
+};
+
+const COOKIE_OPTIONS = {
+  ...COOKIE_ATTRIBUTES,
   maxAge: 7 * 24 * 60 * 60 * 1000,
 };
 
@@ -111,7 +116,7 @@ export const login = async (req, res) => {
 
 export const logout = (req, res) => {
   try {
-    res.clearCookie("token");
+    res.clearCookie("token", COOKIE_ATTRIBUTES);
 
     return res.status(200).json({
       message: "Successfully logged out",
