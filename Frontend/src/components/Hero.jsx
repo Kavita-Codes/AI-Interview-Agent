@@ -8,13 +8,13 @@ const Hero = () => {
       
       <section className="max-w-6xl mx-auto px-4 py-16 text-center">
         <span className="inline-block bg-[#E8F5E9] text-[#2E7D32] text-xs font-semibold px-3 py-1 rounded-full mb-4 border border-[#C8E6C9]">
-          ✨ AI Powered Smart Interview Platform
+          ✨ AceRound · AI Powered Smart Interview Platform
         </span>
         <h1 className="text-4xl md:text-6xl font-extrabold text-gray-900 mb-6 leading-tight">
           Practice Interviews with <br /> <span className="text-[#2E7D32] px-3 py-1 rounded-lg inline-block mt-2">AI Intelligence</span>
         </h1>
         <p className="text-gray-600 max-w-2xl mx-auto mb-8 text-sm md:text-base">
-          Role-based mock interviews with smart follow-ups, adaptive difficulty and real-time performance evaluation.
+          Resume-personalised mock interviews, company-specific presets, adaptive follow-ups and downloadable PDF reports, all in one place.
         </p>
         
         <div className="flex justify-center gap-4 mb-12">

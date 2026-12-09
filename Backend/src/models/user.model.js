@@ -10,6 +10,11 @@ const userSchema = new mongoose.Schema({
         required:true,
         unique:true
     },
+    password:{
+        type:"String",
+        default:"",
+        select:false
+    },
     credits:{
         type:Number,
         default:100

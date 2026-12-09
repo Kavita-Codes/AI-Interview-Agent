@@ -3,32 +3,46 @@ dotenv.config();
 import express from "express";
 import connectToDB from "./src/config/db.js";
 import authRouter from "./src/routes/auth.routes.js";
+import userRouter from "./src/routes/user.routes.js";
+import interviewRouter from "./src/routes/interview.routes.js";
 import cors from "cors";
 import cookieParser from "cookie-parser";
-import userRouter from "./src/routes/user.routes.js";
 
 const app = express();
 
-app.use(express.json());
+app.use(express.json({ limit: "2mb" }));
 app.use(cookieParser());
 
-connectToDB();
+const allowedOrigins = [
+  "http://localhost:5173",
+  "http://localhost:5174",
+  process.env.CLIENT_URL,
+].filter(Boolean);
 
-const PORT = process.env.PORT;
-app.use(cors({
-    origin: "http://localhost:5173",
-    credentials: true
-}));
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+      return callback(new Error("Not allowed by CORS"));
+    },
+    credentials: true,
+  })
+);
 
-app.get("/",(req,res)=>{
-    return res.json({
-        message:"Server started"
-    })
-})
+app.get("/", (req, res) => {
+  return res.json({ message: "AceRound API is running" });
+});
 
-app.use("/api/auth", authRouter)
-app.use("/api/user", userRouter)
+app.use("/api/auth", authRouter);
+app.use("/api/user", userRouter);
+app.use("/api/interview", interviewRouter);
 
-app.listen(PORT, ()=>{
-    console.log("server is running on 3000")
-})
+const PORT = process.env.PORT || 3000;
+
+connectToDB().then(() => {
+  app.listen(PORT, () => {
+    console.log(`AceRound server is running on port ${PORT}`);
+  });
+});

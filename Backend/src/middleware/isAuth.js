@@ -1,9 +1,8 @@
-
 import jwt from "jsonwebtoken";
 
 const isAuth = async (req, res, next) => {
   try {
-    const token = req.cookies.token;
+    const token = req.cookies?.token;
 
     if (!token) {
       return res.status(401).json({
@@ -11,17 +10,16 @@ const isAuth = async (req, res, next) => {
       });
     }
 
-    const decoded = jwt.verify(
-      token,
-      process.env.JWT_SECRET
-    );
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
     req.userId = decoded.userId;
 
-    next();
-
+    return next();
   } catch (error) {
     console.log("isAuth error:", error.message);
+    return res.status(401).json({
+      message: "Session expired or invalid. Please login again.",
+    });
   }
 };
 
